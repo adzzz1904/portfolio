@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Adarsh G. Panicker — Process Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --ink:#0a0a0f;
+  --ink2:#12121a;
+  --ink3:#1a1a26;
+  --line:#ffffff0f;
+  --line2:#ffffff18;
+  --cream:#f0ebe0;
+  --cream2:#c8bfa8;
+  --amber:#e8a830;
+  --amber2:#c48a18;
+  --teal:#2dd4bf;
+  --white:#ffffff;
+  --dim:#6b7280;
+  --serif:'Cormorant Garamond',serif;
+  --display:'Syne',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--ink);
+  color:var(--white);
+  font-family:var(--display);
+  font-weight:400;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* CURSOR */
+.cursor{
+  position:fixed;width:8px;height:8px;
+  background:var(--amber);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:transform 0.1s,width 0.3s,height 0.3s,background 0.3s;
+}
+.cursor-ring{
+  position:fixed;width:36px;height:36px;
+  border:1px solid rgba(232,168,48,0.4);
+  border-radius:50%;pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:transform 0.15s ease-out,width 0.3s,height 0.3s,border-color 0.3s;
+}
+body:has(a:hover) .cursor{width:16px;height:16px;background:var(--amber)}
+body:has(a:hover) .cursor-ring{width:50px;height:50px;border-color:rgba(232,168,48,0.7)}
+
+/* NOISE OVERLAY */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:1;opacity:0.35;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.5rem 5rem;
+  transition:all 0.4s;
+}
+nav.scrolled{
+  background:rgba(10,10,15,0.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--line);
+  padding:1rem 5rem;
+}
+.nav-logo{
+  font-family:var(--mono);font-size:0.75rem;
+  color:var(--amber);letter-spacing:0.2em;text-transform:uppercase;
+  text-decoration:none;
+}
+.nav-right{display:flex;align-items:center;gap:3rem}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{
+  font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--dim);text-decoration:none;
+  transition:color 0.2s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;
+  height:1px;background:var(--amber);
+  transform:scaleX(0);transition:transform 0.3s;transform-origin:left;
+}
+.nav-links a:hover{color:var(--white)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-btn{
+  font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--ink);background:var(--amber);
+  padding:0.6rem 1.4rem;border-radius:1px;
+  text-decoration:none;transition:background 0.2s,transform 0.2s;
+}
+.nav-btn:hover{background:var(--amber2);transform:translateY(-1px)}
+
+/* HERO */
+#hero{
+  min-height:100vh;position:relative;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0 5rem 5rem;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 70% at 70% 30%, rgba(232,168,48,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 50% at 20% 80%, rgba(45,212,191,0.05) 0%, transparent 50%),
+    linear-gradient(180deg, var(--ink) 0%, #0d0d18 100%);
+}
+.hero-lines{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size:80px 80px;
+}
+.hero-number{
+  position:absolute;top:40%;right:5rem;
+  font-family:var(--serif);font-size:clamp(12rem,22vw,20rem);
+  font-weight:300;color:rgba(255,255,255,0.02);
+  line-height:1;pointer-events:none;user-select:none;
+  letter-spacing:-0.05em;
+}
+.hero-tag-row{
+  position:relative;z-index:2;
+  display:flex;align-items:center;gap:1.5rem;
+  margin-bottom:1.5rem;
+  opacity:0;animation:slideIn 1s 0.3s forwards;
+}
+.hero-line{width:40px;height:1px;background:var(--amber)}
+.hero-eyebrow{
+  font-family:var(--mono);font-size:0.72rem;
+  color:var(--amber);letter-spacing:0.25em;text-transform:uppercase;
+}
+.hero-name{
+  position:relative;z-index:2;
+  font-family:var(--serif);
+  font-size:clamp(4rem,9vw,8rem);
+  font-weight:300;line-height:0.95;
+  letter-spacing:-0.02em;
+  margin-bottom:1rem;
+  opacity:0;animation:slideIn 1s 0.5s forwards;
+}
+.hero-name span{color:var(--amber);font-style:italic}
+.hero-descriptor{
+  position:relative;z-index:2;
+  display:flex;gap:3rem;align-items:center;
+  margin-bottom:2.5rem;
+  opacity:0;animation:slideIn 1s 0.7s forwards;
+}
+.hero-descriptor p{
+  font-family:var(--display);font-size:0.95rem;
+  color:var(--dim);max-width:480px;line-height:1.7;font-weight:400;
+}
+.hero-descriptor-line{
+  width:1px;height:60px;background:var(--line2);flex-shrink:0;
+}
+.hero-stat-col{text-align:right}
+.hero-stat-col .num{
+  font-family:var(--serif);font-size:2.5rem;
+  color:var(--amber);line-height:1;
+}
+.hero-stat-col .lbl{
+  font-family:var(--mono);font-size:0.65rem;
+  color:var(--dim);letter-spacing:0.1em;text-transform:uppercase;
+}
+.hero-bottom{
+  position:relative;z-index:2;
+  display:flex;justify-content:space-between;align-items:flex-end;
+  opacity:0;animation:slideIn 1s 0.9s forwards;
+}
+.hero-cta-group{display:flex;gap:1rem;align-items:center}
+.btn-hero-primary{
+  font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--ink);background:var(--amber);
+  padding:0.9rem 2.2rem;border-radius:1px;
+  text-decoration:none;transition:all 0.25s;display:inline-block;
+}
+.btn-hero-primary:hover{background:var(--amber2);transform:translateY(-2px)}
+.btn-hero-ghost{
+  font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--white);border:1px solid var(--line2);
+  padding:0.9rem 2.2rem;border-radius:1px;
+  text-decoration:none;transition:all 0.25s;display:inline-block;
+}
+.btn-hero-ghost:hover{border-color:var(--amber);color:var(--amber);transform:translateY(-2px)}
+.hero-scroll{
+  font-family:var(--mono);font-size:0.65rem;
+  color:var(--dim);letter-spacing:0.2em;text-transform:uppercase;
+  display:flex;align-items:center;gap:0.8rem;
+}
+.scroll-line{
+  width:1px;height:50px;background:linear-gradient(var(--amber),transparent);
+  animation:scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse{0%,100%{opacity:0.3}50%{opacity:1}}
+
+/* SECTION BASE */
+.section-wrap{
+  max-width:1200px;margin:0 auto;padding:8rem 5rem;
+  border-top:1px solid var(--line);
+}
+.section-header{margin-bottom:4rem}
+.section-kicker{
+  font-family:var(--mono);font-size:0.7rem;
+  color:var(--amber);letter-spacing:0.3em;text-transform:uppercase;
+  margin-bottom:0.8rem;display:flex;align-items:center;gap:1rem;
+}
+.section-kicker span{
+  display:inline-block;width:30px;height:1px;background:var(--amber);
+}
+.section-h{
+  font-family:var(--serif);
+  font-size:clamp(2.4rem,4.5vw,3.5rem);
+  font-weight:300;line-height:1.05;
+  letter-spacing:-0.02em;
+}
+.section-h em{font-style:italic;color:var(--amber)}
+
+/* REVEAL */
+.r{opacity:0;transform:translateY(32px);transition:opacity 0.8s ease,transform 0.8s ease}
+.r.on{opacity:1;transform:none}
+.r1{transition-delay:0.1s}
+.r2{transition-delay:0.2s}
+.r3{transition-delay:0.3s}
+.r4{transition-delay:0.4s}
+.r5{transition-delay:0.5s}
+
+/* ABOUT */
+#about .inner{display:grid;grid-template-columns:1.1fr 0.9fr;gap:6rem;align-items:start}
+.about-copy p{
+  color:var(--dim);font-size:1rem;line-height:1.85;
+  margin-bottom:1.4rem;font-weight:400;
+}
+.about-copy p strong{color:var(--white);font-weight:600}
+.about-copy p em{color:var(--amber);font-style:normal}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.stat-item{
+  background:var(--ink);padding:2rem 1.8rem;
+  position:relative;overflow:hidden;
+  transition:background 0.3s;
+}
+.stat-item::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--amber),transparent);
+  transform:scaleX(0);transition:transform 0.4s;transform-origin:left;
+}
+.stat-item:hover{background:var(--ink2)}
+.stat-item:hover::after{transform:scaleX(1)}
+.stat-n{
+  font-family:var(--serif);font-size:3rem;
+  color:var(--amber);line-height:1;margin-bottom:0.5rem;
+}
+.stat-l{
+  font-family:var(--mono);font-size:0.65rem;
+  color:var(--dim);letter-spacing:0.1em;text-transform:uppercase;line-height:1.5;
+}
+
+/* EXPERIENCE */
+.exp-grid{display:grid;grid-template-columns:280px 1fr;gap:0}
+.exp-tabs{border-right:1px solid var(--line);padding-right:0}
+.exp-tab{
+  padding:1.2rem 1.8rem;border-right:2px solid transparent;
+  cursor:pointer;transition:all 0.25s;
+  font-size:0.82rem;letter-spacing:0.05em;color:var(--dim);
+  position:relative;
+}
+.exp-tab:hover{color:var(--white);background:rgba(255,255,255,0.02)}
+.exp-tab.active{
+  color:var(--amber);border-right-color:var(--amber);
+  background:rgba(232,168,48,0.04);
+}
+.exp-tab-co{
+  font-size:0.72rem;font-family:var(--mono);
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--dim);margin-bottom:0.25rem;
+}
+.exp-tab-title{font-weight:500}
+.exp-panels{padding-left:4rem}
+.exp-panel{display:none}
+.exp-panel.active{display:block}
+.exp-date{
+  font-family:var(--mono);font-size:0.7rem;
+  color:var(--amber);letter-spacing:0.15em;text-transform:uppercase;
+  margin-bottom:0.8rem;
+}
+.exp-role{
+  font-family:var(--serif);font-size:2rem;
+  font-weight:300;margin-bottom:0.3rem;line-height:1.1;
+}
+.exp-company{
+  font-size:0.9rem;color:var(--teal);
+  letter-spacing:0.05em;margin-bottom:1.8rem;
+}
+.exp-bullets{list-style:none}
+.exp-bullets li{
+  color:var(--dim);font-size:0.92rem;line-height:1.75;
+  padding:0.45rem 0 0.45rem 1.5rem;
+  position:relative;border-bottom:1px solid var(--line);
+}
+.exp-bullets li::before{
+  content:'';position:absolute;left:0;top:50%;
+  width:6px;height:1px;background:var(--amber);
+}
+.exp-bullets li:last-child{border-bottom:none}
+
+/* SKILLS */
+.skills-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}
+.skill-block{
+  background:var(--ink);padding:2.5rem 2rem;
+  transition:background 0.3s;position:relative;overflow:hidden;
+}
+.skill-block::before{
+  content:attr(data-num);
+  position:absolute;bottom:-0.5rem;right:1rem;
+  font-family:var(--serif);font-size:5rem;
+  color:rgba(255,255,255,0.02);font-weight:300;
+  pointer-events:none;transition:color 0.3s;
+}
+.skill-block:hover{background:var(--ink2)}
+.skill-block:hover::before{color:rgba(232,168,48,0.04)}
+.skill-title{
+  font-family:var(--mono);font-size:0.68rem;
+  color:var(--amber);letter-spacing:0.2em;text-transform:uppercase;
+  margin-bottom:1.5rem;padding-bottom:1rem;
+  border-bottom:1px solid var(--line);
+}
+.skill-list{display:flex;flex-direction:column;gap:0.5rem}
+.skill-item{
+  font-size:0.88rem;color:var(--dim);
+  display:flex;align-items:center;gap:0.6rem;
+  transition:color 0.2s;
+}
+.skill-item:hover{color:var(--white)}
+.skill-item::before{
+  content:'';width:4px;height:4px;
+  border-radius:50%;background:var(--line2);
+  flex-shrink:0;transition:background 0.2s;
+}
+.skill-item:hover::before{background:var(--amber)}
+
+/* PROJECTS */
+.projects-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}
+.project-block{
+  background:var(--ink);padding:2.5rem;
+  display:flex;flex-direction:column;
+  transition:background 0.3s;
+  position:relative;overflow:hidden;
+}
+.project-block::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(232,168,48,0.04) 0%,transparent 60%);
+  opacity:0;transition:opacity 0.4s;
+}
+.project-block:hover{background:var(--ink2)}
+.project-block:hover::after{opacity:1}
+.proj-year{
+  font-family:var(--mono);font-size:0.65rem;
+  color:var(--dim);letter-spacing:0.15em;
+  text-transform:uppercase;margin-bottom:1.5rem;
+}
+.proj-num{
+  font-family:var(--serif);font-size:3.5rem;
+  color:rgba(232,168,48,0.12);font-weight:300;
+  line-height:1;margin-bottom:0.5rem;
+  transition:color 0.3s;
+}
+.project-block:hover .proj-num{color:rgba(232,168,48,0.2)}
+.proj-title{
+  font-family:var(--serif);font-size:1.3rem;
+  font-weight:400;line-height:1.3;
+  margin-bottom:1rem;flex:1;
+}
+.proj-desc{
+  color:var(--dim);font-size:0.83rem;
+  line-height:1.7;margin-bottom:1.5rem;
+}
+.proj-tags{display:flex;flex-wrap:wrap;gap:0.4rem}
+.proj-tag{
+  font-family:var(--mono);font-size:0.62rem;
+  color:var(--amber2);border:1px solid rgba(232,168,48,0.2);
+  padding:0.2rem 0.55rem;letter-spacing:0.08em;
+  border-radius:1px;
+}
+
+/* PUBLICATIONS */
+.pub-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.pub-block{
+  background:var(--ink);padding:3rem;
+  position:relative;overflow:hidden;
+  transition:background 0.3s;
+}
+.pub-block:hover{background:var(--ink2)}
+.pub-block::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;
+  width:2px;background:var(--amber);
+  transform:scaleY(0);transition:transform 0.4s;transform-origin:bottom;
+}
+.pub-block:hover::before{transform:scaleY(1)}
+.pub-status{
+  font-family:var(--mono);font-size:0.65rem;
+  color:var(--amber);letter-spacing:0.2em;text-transform:uppercase;
+  margin-bottom:1.2rem;display:flex;align-items:center;gap:0.5rem;
+}
+.pub-dot{width:5px;height:5px;border-radius:50%;background:var(--amber)}
+.pub-title{
+  font-family:var(--serif);font-size:1.35rem;
+  font-weight:400;line-height:1.3;margin-bottom:0.8rem;
+}
+.pub-venue{
+  font-size:0.82rem;color:var(--dim);line-height:1.5;
+}
+
+/* CONTACT */
+#contact{background:var(--ink2)}
+#contact .section-wrap{border-top:none;text-align:center}
+.contact-big{
+  font-family:var(--serif);
+  font-size:clamp(3rem,7vw,6rem);
+  font-weight:300;line-height:1;
+  letter-spacing:-0.03em;margin:2rem 0 1.5rem;
+}
+.contact-big em{font-style:italic;color:var(--amber)}
+.contact-sub{
+  color:var(--dim);font-size:1rem;max-width:460px;
+  margin:0 auto 3rem;line-height:1.7;
+}
+.contact-row{
+  display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;
+}
+.contact-card{
+  display:flex;align-items:center;gap:0.8rem;
+  padding:1rem 1.8rem;border:1px solid var(--line2);
+  color:var(--dim);text-decoration:none;font-size:0.82rem;
+  letter-spacing:0.05em;transition:all 0.25s;border-radius:1px;
+}
+.contact-card:hover{border-color:var(--amber);color:var(--amber);transform:translateY(-2px)}
+.contact-icon{
+  width:18px;height:18px;opacity:0.6;flex-shrink:0;
+  transition:opacity 0.25s;
+}
+.contact-card:hover .contact-icon{opacity:1}
+
+/* FOOTER */
+footer{
+  max-width:1200px;margin:0 auto;
+  padding:2rem 5rem;
+  display:flex;justify-content:space-between;align-items:center;
+  border-top:1px solid var(--line);
+}
+.footer-l{font-family:var(--mono);font-size:0.68rem;color:var(--dim);letter-spacing:0.1em}
+.footer-r{font-family:var(--mono);font-size:0.68rem;color:var(--amber2);letter-spacing:0.1em}
+
+/* ANIMATIONS */
+@keyframes slideIn{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:none}
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:1.2rem 1.5rem}
+  nav.scrolled{padding:0.9rem 1.5rem}
+  .nav-links,.nav-btn{display:none}
+  #hero{padding:0 1.5rem 4rem}
+  .section-wrap{padding:5rem 1.5rem}
+  #about .inner{grid-template-columns:1fr;gap:3rem}
+  .exp-grid{grid-template-columns:1fr}
+  .exp-tabs{display:flex;overflow-x:auto;border-right:none;border-bottom:1px solid var(--line);padding:0 0 0 0}
+  .exp-tab{border-right:none;border-bottom:2px solid transparent;white-space:nowrap;flex-shrink:0}
+  .exp-tab.active{border-right-color:transparent;border-bottom-color:var(--amber)}
+  .exp-panels{padding-left:0;padding-top:2.5rem}
+  .skills-wrap{grid-template-columns:1fr}
+  .projects-wrap{grid-template-columns:1fr}
+  .pub-grid{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:0.5rem;text-align:center;padding:1.5rem}
+  .hero-descriptor{flex-direction:column;gap:1.5rem;align-items:flex-start}
+  .hero-descriptor-line{display:none}
+  .hero-bottom{flex-direction:column;gap:2rem;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">AGP &mdash; 2026</a>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="mailto:adarsh.g.panicker@gmail.com" class="nav-btn">Hire Me</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-number">01</div>
+
+  <div class="hero-tag-row">
+    <div class="hero-line"></div>
+    <span class="hero-eyebrow">Process Engineer &nbsp;&middot;&nbsp; Calgary, AB &nbsp;&middot;&nbsp; EIT Applicant (APEGA)</span>
+  </div>
+
+  <h1 class="hero-name">
+    Adarsh G.<br><span>Panicker</span>
+  </h1>
+
+  <div class="hero-descriptor">
+    <p>Chemical Engineer with an M.Eng. from the University of Calgary. I turn process data into operational improvements — methodically, persistently, and with the data to back it up.</p>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="hero-cta-group">
+      <a href="#experience" class="btn-hero-primary">View Experience</a>
+      <a href="#contact" class="btn-hero-ghost">Get In Touch</a>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      Scroll to explore
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<div id="about">
+<div class="section-wrap">
+  <div class="section-header r">
+    <div class="section-kicker"><span></span>01 &mdash; About</div>
+    <h2 class="section-h">The engineer behind<br>the <em>numbers</em></h2>
+  </div>
+  <div class="inner">
+    <div class="about-copy">
+      <p class="r r1">I completed my <strong>Master of Engineering in Chemical Engineering</strong> at the University of Calgary in 2025, following a Bachelor of Engineering from the University of Mumbai. My academic foundation spans process design, reaction engineering, thermodynamics, and data-driven optimization.</p>
+      <p class="r r2">My two years at <strong>Scottish Chemical Industries</strong> in Navi Mumbai were where the theory met reality. I monitored live reactor parameters, ran structured process experiments, performed unit mass balance calculations, and owned a project that cut batch cycle time by <em>20%</em> through disciplined root cause analysis and controlled trials.</p>
+      <p class="r r3">I approach problems the same way every time: <strong>form a clear hypothesis, design the right experiment, collect clean data, and let the results dictate the next step.</strong> I do not stop at identifying the problem. I stay until the fix is validated and the improvement holds.</p>
+      <p class="r r4">I am an <strong>Engineer-in-Training with APEGA</strong> (application under review) and am actively looking for process engineering roles across Canada where I can contribute from day one.</p>
+    </div>
+    <div class="about-stats r r2">
+      <div class="stat-item">
+        <div class="stat-n">20%</div>
+        <div class="stat-l">Batch cycle time<br>reduction</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-n">4.9</div>
+        <div class="stat-l">Student satisfaction<br>rating out of 5</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-n">2+</div>
+        <div class="stat-l">Years industrial<br>process engineering</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-n">2</div>
+        <div class="stat-l">Engineering degrees<br>across two countries</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- EXPERIENCE -->
+<div id="experience">
+<div class="section-wrap">
+  <div class="section-header r">
+    <div class="section-kicker"><span></span>02 &mdash; Experience</div>
+    <h2 class="section-h">Where I have <em>worked</em></h2>
+  </div>
+  <div class="exp-grid r r1">
+    <div class="exp-tabs">
+      <div class="exp-tab active" onclick="showPanel(0)">
+        <div class="exp-tab-co">Scottish Chemical</div>
+        <div class="exp-tab-title">Production Intern</div>
+      </div>
+      <div class="exp-tab" onclick="showPanel(1)">
+        <div class="exp-tab-co">Tutor Doctor</div>
+        <div class="exp-tab-title">Technical Tutor</div>
+      </div>
+      <div class="exp-tab" onclick="showPanel(2)">
+        <div class="exp-tab-co">Mosaic / HP</div>
+        <div class="exp-tab-title">Technical Sales Rep</div>
+      </div>
+      <div class="exp-tab" onclick="showPanel(3)">
+        <div class="exp-tab-co">AIChE MGMCET</div>
+        <div class="exp-tab-title">President</div>
+      </div>
+    </div>
+    <div class="exp-panels">
+
+      <div class="exp-panel active" id="panel-0">
+        <div class="exp-date">Jul 2021 &mdash; Jul 2023</div>
+        <div class="exp-role">Production Intern</div>
+        <div class="exp-company">Scottish Chemical Industries &middot; Navi Mumbai, IN</div>
+        <ul class="exp-bullets">
+          <li>Reduced Hexachloroethane batch cycle time by 20% through structured root cause analysis, controlled process trials, and systematic rollout before full-scale implementation</li>
+          <li>Monitored and controlled reactor temperature, pressure, and flow rates in real time to maintain safe, specification-compliant chemical production</li>
+          <li>Designed and executed controlled experiments to validate process improvement hypotheses before committing to operational changes</li>
+          <li>Performed unit mass balance calculations to support energy accounting, yield tracking, and cost reporting</li>
+          <li>Maintained and updated PFDs and P&amp;IDs to reflect actual plant behavior, reconciling design documentation with live operations</li>
+          <li>Collaborated with production, safety, and engineering teams to implement changes within operational and safety constraints</li>
+        </ul>
+      </div>
+
+      <div class="exp-panel" id="panel-1">
+        <div class="exp-date">Sept 2023 &mdash; Present</div>
+        <div class="exp-role">Technical Tutor</div>
+        <div class="exp-company">Tutor Doctor &amp; SuperProf &middot; Calgary, AB</div>
+        <ul class="exp-bullets">
+          <li>Deliver one-on-one instruction in thermodynamics, mathematics, and chemical engineering to university-level students</li>
+          <li>Achieved a 4.9/5 student satisfaction rating through consistent, measurable improvement in student performance</li>
+          <li>Build structured problem-solving frameworks that translate complex engineering concepts into accessible, actionable steps</li>
+          <li>Adapt teaching approach to each student's learning style, developing strong communication agility under varied conditions</li>
+        </ul>
+      </div>
+
+      <div class="exp-panel" id="panel-2">
+        <div class="exp-date">Jun 2025 &mdash; Present</div>
+        <div class="exp-role">Technical Sales Representative</div>
+        <div class="exp-company">Mosaic North America (HP Brand) &middot; Calgary, AB</div>
+        <ul class="exp-bullets">
+          <li>Communicate complex technical specifications clearly to customers with varying technical backgrounds</li>
+          <li>Handle 40 to 60 customer interactions per shift, developing rapid technical assessment and communication agility under high-volume conditions</li>
+        </ul>
+      </div>
+
+      <div class="exp-panel" id="panel-3">
+        <div class="exp-date">Sep 2022 &mdash; Aug 2023</div>
+        <div class="exp-role">President</div>
+        <div class="exp-company">AIChE Student Chapter &middot; MGMCET, Navi Mumbai</div>
+        <ul class="exp-bullets">
+          <li>Led a chapter of 20+ members, organizing technical workshops and industry events that increased student participation by 30%</li>
+          <li>Spearheaded Industry 4.0 and sustainability awareness initiatives in collaboration with faculty and industry professionals</li>
+          <li>Secured sponsorships and expanded networking opportunities through collaboration with external professionals</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- SKILLS -->
+<div id="skills">
+<div class="section-wrap">
+  <div class="section-header r">
+    <div class="section-kicker"><span></span>03 &mdash; Skills</div>
+    <h2 class="section-h">Technical <em>toolkit</em></h2>
+  </div>
+  <div class="skills-wrap">
+    <div class="skill-block r r1" data-num="01">
+      <div class="skill-title">Process Engineering</div>
+      <div class="skill-list">
+        <div class="skill-item">Experimental Design (DOE)</div>
+        <div class="skill-item">Process Optimization</div>
+        <div class="skill-item">Root Cause Analysis</div>
+        <div class="skill-item">Reactor Operations</div>
+        <div class="skill-item">Mass &amp; Energy Balances</div>
+        <div class="skill-item">PFDs &amp; P&amp;IDs</div>
+        <div class="skill-item">Unit Operations</div>
+      </div>
+    </div>
+    <div class="skill-block r r2" data-num="02">
+      <div class="skill-title">Data &amp; Analysis</div>
+      <div class="skill-list">
+        <div class="skill-item">Python</div>
+        <div class="skill-item">Machine Learning</div>
+        <div class="skill-item">Regression Modeling</div>
+        <div class="skill-item">Statistical Analysis</div>
+        <div class="skill-item">MATLAB</div>
+        <div class="skill-item">Aspen HYSYS</div>
+        <div class="skill-item">Excel (Advanced)</div>
+      </div>
+    </div>
+    <div class="skill-block r r3" data-num="03">
+      <div class="skill-title">Materials &amp; Processing</div>
+      <div class="skill-list">
+        <div class="skill-item">Polymer Science</div>
+        <div class="skill-item">Rheology</div>
+        <div class="skill-item">Melt Flow Behavior</div>
+        <div class="skill-item">Thermodynamics</div>
+        <div class="skill-item">Reaction Kinetics</div>
+        <div class="skill-item">Viscosity-Temp Relationships</div>
+      </div>
+    </div>
+    <div class="skill-block r r1" data-num="04">
+      <div class="skill-title">Continuous Improvement</div>
+      <div class="skill-list">
+        <div class="skill-item">OEE Principles</div>
+        <div class="skill-item">Waste Identification</div>
+        <div class="skill-item">Kaizen Thinking</div>
+        <div class="skill-item">Standard Work Development</div>
+        <div class="skill-item">KPI Reporting</div>
+      </div>
+    </div>
+    <div class="skill-block r r2" data-num="05">
+      <div class="skill-title">Project &amp; Team</div>
+      <div class="skill-list">
+        <div class="skill-item">Cross-functional Collaboration</div>
+        <div class="skill-item">Sub-track Leadership</div>
+        <div class="skill-item">Progress Tracking</div>
+        <div class="skill-item">Stakeholder Communication</div>
+        <div class="skill-item">Technical Reporting</div>
+      </div>
+    </div>
+    <div class="skill-block r r3" data-num="06">
+      <div class="skill-title">Documentation</div>
+      <div class="skill-list">
+        <div class="skill-item">SOPs &amp; Work Instructions</div>
+        <div class="skill-item">Feasibility Assessment</div>
+        <div class="skill-item">Design Validation Records</div>
+        <div class="skill-item">Process Safety Docs</div>
+        <div class="skill-item">MS Office Suite</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- PROJECTS -->
+<div id="projects">
+<div class="section-wrap">
+  <div class="section-header r">
+    <div class="section-kicker"><span></span>04 &mdash; Projects</div>
+    <h2 class="section-h">Engineering <em>work</em></h2>
+  </div>
+  <div class="projects-wrap">
+
+    <div class="project-block r r1">
+      <div class="proj-year">University of Calgary &middot; 2024</div>
+      <div class="proj-num">01</div>
+      <div class="proj-title">Methanol Catalytic Conversion Study</div>
+      <div class="proj-desc">Modelled methanol synthesis reaction kinetics to evaluate conversion efficiency under varying operating conditions. Applied reactor design principles and mass balance analysis to identify the optimal processing window and validated theoretical predictions against modeled experimental results.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">Reaction Kinetics</span>
+        <span class="proj-tag">Mass Balance</span>
+        <span class="proj-tag">Process Modeling</span>
+      </div>
+    </div>
+
+    <div class="project-block r r2">
+      <div class="proj-year">University of Calgary &middot; 2023</div>
+      <div class="proj-num">02</div>
+      <div class="proj-title">ML Prediction of Vickers Hardness</div>
+      <div class="proj-desc">Built regression-based machine learning models in Python to predict material hardness from process input variables. Applied feature engineering, data preprocessing, and cross-validation to improve model reliability — connecting process conditions to measurable material quality outputs.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">Python</span>
+        <span class="proj-tag">Regression ML</span>
+        <span class="proj-tag">Feature Engineering</span>
+        <span class="proj-tag">Cross-validation</span>
+      </div>
+    </div>
+
+    <div class="project-block r r3">
+      <div class="proj-year">University of Mumbai &middot; 2022 &middot; Team Lead</div>
+      <div class="proj-num">03</div>
+      <div class="proj-title">AI-Optimized Carbon Capture System</div>
+      <div class="proj-desc">Led a 6-member interdisciplinary team through the full design and implementation of a MOF-based CO₂ direct air capture system. Integrated Arduino sensors for real-time monitoring and applied data-driven optimization to align live sensor readings with theoretical model predictions.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">Team Lead</span>
+        <span class="proj-tag">MOF Systems</span>
+        <span class="proj-tag">Arduino</span>
+        <span class="proj-tag">Optimization</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- PUBLICATIONS -->
+<div id="publications">
+<div class="section-wrap">
+  <div class="section-header r">
+    <div class="section-kicker"><span></span>05 &mdash; Publications</div>
+    <h2 class="section-h">Research &amp; <em>writing</em></h2>
+  </div>
+  <div class="pub-grid">
+    <div class="pub-block r r1">
+      <div class="pub-status"><div class="pub-dot"></div>Published &middot; 2023</div>
+      <div class="pub-title">Industry 4.0 and the Chemical Industry: The Technology Enablers Behind Strategic Growth</div>
+      <div class="pub-venue">International Journal for Research in Applied Science and Engineering Technology (IJRASET)</div>
+    </div>
+    <div class="pub-block r r2">
+      <div class="pub-status"><div class="pub-dot" style="background:#2dd4bf"></div>Under Review &middot; 2026</div>
+      <div class="pub-title">Metal-Organic Frameworks in Direct Air Capture</div>
+      <div class="pub-venue">Manuscript currently under peer review &mdash; expected publication 2026</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact">
+<div class="section-wrap">
+  <div class="section-kicker r" style="justify-content:center"><span></span>06 &mdash; Contact<span></span></div>
+  <div class="contact-big r r1">Let's build<br><em>something.</em></div>
+  <p class="contact-sub r r2">Open to process engineering, continuous improvement, and manufacturing engineering roles across Canada. Always happy to connect.</p>
+  <div class="contact-row r r3">
+    <a href="mailto:adarsh.g.panicker@gmail.com" class="contact-card">
+      <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      adarsh.g.panicker@gmail.com
+    </a>
+    <a href="https://linkedin.com/in/adarshpanicker" target="_blank" class="contact-card">
+      <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      linkedin.com/in/adarshpanicker
+    </a>
+  </div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-l">Adarsh G. Panicker &nbsp;&middot;&nbsp; Process Engineer &nbsp;&middot;&nbsp; Calgary, AB</div>
+  <div class="footer-r">M.Eng. Chemical Engineering &nbsp;&middot;&nbsp; EIT (APEGA)</div>
+</footer>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cursor.style.left=mx+'px'; cursor.style.top=my+'px'; });
+(function animate(){ rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(animate); })();
+
+// Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+
+// Reveal on scroll
+const rs = document.querySelectorAll('.r');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e,i) => { if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('on'), i*60); obs.unobserve(e.target); } });
+}, { threshold:0.08, rootMargin:'0px 0px -30px 0px' });
+rs.forEach(el => obs.observe(el));
+
+// Experience tabs
+function showPanel(n) {
+  document.querySelectorAll('.exp-tab').forEach((t,i)=>t.classList.toggle('active',i===n));
+  document.querySelectorAll('.exp-panel').forEach((p,i)=>p.classList.toggle('active',i===n));
+}
+</script>
+</body>
+</html>
